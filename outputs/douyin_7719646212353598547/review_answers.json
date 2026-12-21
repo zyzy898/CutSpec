@@ -1,0 +1,97 @@
+{
+  "by": "REA-VIDEO Visual Review",
+  "shots": [
+    {
+      "id": "shot_001",
+      "time": "0.00-10.00",
+      "label_probs": {
+        "ai_video": 0.85,
+        "live_action": 0.15
+      },
+      "image_source": "ai_image",
+      "evidence": [
+        "00:02 帧摩托车后摇臂贴纸文字出现明显乱码畸变（如 'RoaDAn'），车身 M 标与 RR 字样边缘存在微融化痕迹",
+        "后半段从贴地超近距跟拍无缝拉升至高空越崖俯瞰云海与日照金山，机位跨度与平滑度呈典型 AI 视频生成的穿越机运镜特征",
+        "视频经过抖音二次压缩（30fps），草坡纹理与云海边缘存在轻微涂抹感，但动态构图与光影层次极具电影实拍质感"
+      ],
+      "description": "10 秒 FPV 穿越机视角一镜到底：前 4.5 秒紧贴一名身着深蓝骑行服、背着挂有彩色藏族经幡黑色双肩包、戴黄镜片全盔与白色赛靴的机车骑手，驾驶宝马 S1000RR 跑车在悬崖盘山公路压弯飞驰；4.5–6.5 秒镜头高速拉升远离摩托，骑手缩小为公路弯道上的剪影；6.5–10 秒镜头掠过翠绿山崖边缘，完全展开翻涌的峡谷云海与金红耀眼的日照金山全景。",
+      "narrative": {
+        "role": "hook",
+        "point": "开篇即用超近距高速压弯建立肾上腺素临场感，中后段通过一镜到底高空拉升揭示史诗级云海日照金山奇观，完成从速度爽感到宏大治愈的情绪跃迁"
+      },
+      "embedded_assets": [],
+      "ai_edits": [],
+      "same_clip_as": null,
+      "replication": {
+        "image_prompt": "FPV 穿越机低角度超近距跟拍，横屏 16:9，照片级写实电影光学质感。画面左侧为一名骑乘银黑涂装宝马 S1000RR 仿赛摩托车的骑手，身着深蓝色机车服、黑色骑行裤与白色高帮赛靴，戴黑底金色护目镜全盔，背着系有五彩藏式小经幡的黑色双肩包，身体前倾沿蜿蜒悬崖柏油公路向右前方压弯飞驰；右侧与远景为翻涌的白色峡谷云海和被清晨金色暖阳照亮的壮丽雪山群峰（日照金山），冷蓝晨空与暖金峰顶形成高反差冷暖光影，广角镜头轻微畸变与自然动态模糊。",
+        "video_prompt": "FPV 穿越机一镜到底连续运镜，横屏 16:9，写实航拍电影质感。0–4 秒镜头贴近银黑宝马 S1000RR 机车右后方高速环绕跟拍，骑手背挂五彩经幡双肩包、穿白色赛靴沿盘山崖路流畅压弯，路面与翠绿山坡高速掠过；4–6.5 秒穿越机平滑加速向高空及右后方大幅拉升脱离车体，摩托与骑手在蜿蜒公路上逐渐变小；6.5–10 秒镜头越过悬崖草坡边缘平缓推进，彻底展开壮阔的峡谷云海与金红色日照金山连绵雪峰全景，云雾缓慢流动，晨光耀眼。",
+        "video_prompt_en": "Continuous 10-second FPV cinema drone one-take, 16:9 widescreen, photorealistic aerial cinematography. From 0 to 4s, the camera hugs tightly behind and beside a rider in a dark blue riding jacket, black backpack with colorful Tibetan prayer flags, yellow-visor helmet, and white racing boots carving along a cliffside mountain highway on a silver-black BMW S1000RR sportbike. From 4 to 6.5s, the FPV camera smoothly accelerates upward and pulls away from the motorcycle, shrinking the rider along the curving tarmac. From 6.5 to 10s, the camera glides past the steep green cliff edge to reveal an expansive sea of rolling clouds beneath glowing golden alpenglow snow-capped peaks at sunrise.",
+        "motion_prompt": "前 4 秒紧贴机车右后侧高速绕拍压弯动态，路面高速后掠；4–6.5 秒镜头向上并向右后方丝滑拉升脱离机车，骑手在弯道中缩小远去；6.5–10 秒镜头掠过崖边平稳前推，展现翻涌云海与远方宏大雪山全景。",
+        "motion_prompt_en": "Tight high-speed FPV chase banking alongside the motorcycle for the first 4 seconds, then smoothly soaring upward and pulling back away from the rider between 4 and 6.5 seconds, finishing with a sweeping aerial glide over the cliff edge toward the vast cloud sea and golden mountain peaks."
+      },
+      "performance": null
+    }
+  ],
+  "aspects": {
+    "camera": {
+      "setups": "全程单镜一镜到底（FPV 穿越机紧跟环绕 → 高空拉升脱离 → 越崖大远景揭示）",
+      "gear_guess": "视觉风格模拟 5 寸 FPV 穿越机 + 超广角运动相机（约 14–16mm 等效焦距），实际判定为 AI 视频模型生成"
+    },
+    "lighting": {
+      "lighting_overall": "户外清晨低角度侧逆金光（日照金山暖金高光）与天光冷蓝阴影形成强烈冷暖对比"
+    },
+    "grade": {
+      "grade_overall": "青橙/冷暖对比电影调色：高光峰顶高饱和金橙，路面与阴坡偏冷青蓝，暗部通透"
+    },
+    "editing": {
+      "editing": "零硬切 10 秒一镜到底，依靠运镜速度与景别从近景到超大远景的剧烈变化制造节奏爆点"
+    },
+    "format": {
+      "format": "16:9 横屏电影感视觉奇观短视频（无口播、无花字，纯画面 + 氛围配乐驱动）"
+    }
+  },
+  "story": {
+    "summary": "一条 10 秒 FPV 一镜到底机车视觉奇观短视频：从贴地压弯的高速临场感瞬间拉升至云海日照金山全景，极适合作为主体不变、环境可替换的模板进行批量二创。",
+    "hook": "0–4 秒超广角贴近车轮与骑手压弯，立刻制造速度冲击力，同时右上角已经提前露出半抹金红雪山做视觉悬念。",
+    "highlights": [
+      "景别极致反差（0–4.5 秒紧贴车体的特写/近景压弯 → 6.5–10 秒越崖大远景云海雪山），无需剪辑即可在 10 秒内拉满情绪高潮",
+      "强烈冷暖配色锚点（阴凉青灰柏油路 + 远景高饱和金红日照金山），第一帧就能在信息流里抓停视线",
+      "高度解耦的「主体 + 运镜 + 场景」结构：锁定骑手、机车与一镜到底运镜后，仅替换环境变量（如改为极光雪夜/赛博都市/沙漠落日）即可批量产出高完播系列二创"
+    ]
+  },
+  "cast": {
+    "style": "照片级写实 FPV 航拍电影质感：超广角镜头张力、车身金属烤漆高光与自然高速动态模糊、高反差清晨冷暖光影",
+    "characters": [
+      {
+        "id": "A",
+        "name": "机车骑手",
+        "kind": "person",
+        "look": "身着深蓝色修身骑行服、黑色长裤与白色高帮赛靴，戴黑底金色镜片全盔，背着系有红黄蓝绿白五彩藏族经幡的黑色双肩包",
+        "role": "前半段视觉焦点与速度载体，引领观众视线奔向远方雪山",
+        "voice": "",
+        "shots": [1]
+      }
+    ],
+    "scenes": [
+      {
+        "id": "S1",
+        "where": "高海拔悬崖盘山公路与峡谷云海雪山",
+        "when": "清晨日出黄金时刻（日照金山）",
+        "look": "蜿蜒贴崖的深灰柏油公路、翠绿陡峭山坡、翻涌于峡谷间的厚重白色云海，以及远方沐浴在金红曙光下的连绵雪山峰群",
+        "shots": [1]
+      }
+    ],
+    "props": [
+      {
+        "name": "宝马 S1000RR 仿赛摩托车",
+        "note": "银黑配红蓝 M 线条涂装，尾灯亮红光，前半段核心主体",
+        "shots": [1]
+      },
+      {
+        "name": "藏式五彩经幡双肩包",
+        "note": "高辨识度细节记忆点，增强高原摩旅氛围与前后一致锚点",
+        "shots": [1]
+      }
+    ]
+  }
+}
