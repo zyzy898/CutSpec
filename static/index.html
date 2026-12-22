@@ -76,103 +76,158 @@
       font-family: inherit;
     }
 
-    /* 顶部导航栏 */
+    /* 顶部毛玻璃导航栏（亮暗自适应，与主内容区严格对齐） */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      height: 60px;
+      height: 58px;
+      background: rgba(244, 242, 236, 0.84);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid var(--line);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    html[data-theme="dark"] .topbar {
+      background: rgba(15, 17, 21, 0.84);
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
       padding: 0 28px;
-      background: var(--ink);
-      color: #f5f3ee;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       user-select: none;
+      flex-shrink: 0;
     }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #ff5a3c;
-      box-shadow: 0 0 12px rgba(255, 90, 60, 0.7);
-    }
-    .brand-code {
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      font-size: 14px;
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--ink);
       color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(20, 22, 27, 0.16);
     }
-    .brand-divider {
-      width: 1px;
-      height: 14px;
-      background: rgba(255, 255, 255, 0.18);
+    html[data-theme="dark"] .brand-mark {
+      background: var(--accent);
+      box-shadow: 0 2px 10px rgba(255, 102, 75, 0.28);
     }
-    .brand-title {
-      font-size: 13px;
-      color: #b7b9c2;
-      font-weight: 500;
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      line-height: 1;
+    }
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: var(--soft);
+      border: 1px solid var(--line);
+      padding: 2px 7px;
+      border-radius: 6px;
+      line-height: 1.3;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-link {
+      border: none;
+      background: transparent;
+      color: var(--fg-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-link:hover {
+      color: var(--fg);
+      background: var(--soft);
     }
 
     .topbar-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
-    .status-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      color: #d6d7de;
-      font-size: 12px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .status-chip:hover {
-      background: rgba(255, 255, 255, 0.13);
-      color: #fff;
-    }
-    .status-ind {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #737782;
-    }
-    .status-ind.ready {
-      background: #22c55e;
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
-    }
-
-    .icon-btn {
+    .nav-tool-btn {
       height: 34px;
       padding: 0 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.06);
-      color: #ecebe7;
-      font-size: 12px;
-      font-weight: 500;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--fg-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      box-shadow: var(--shadow-sm);
       transition: all 0.15s;
     }
-    .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
+    .nav-tool-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--fg);
+      background: var(--bg-elevated);
+    }
+    .nav-tool-btn svg, .nav-icon-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .status-ind {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--line-strong);
+      flex-shrink: 0;
+    }
+    .status-ind.ready {
+      background: var(--success);
+      box-shadow: 0 0 0 3px var(--success-soft);
+    }
+
+    .nav-icon-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--fg-secondary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s;
+    }
+    .nav-icon-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--fg);
+      background: var(--bg-elevated);
     }
 
     /* 主容器 */
@@ -1849,38 +1904,146 @@
       .swap-inputs { grid-template-columns: 1fr; }
       .showcase-card { padding: 16px; }
       .showcase-grid { grid-template-columns: 1fr; }
-      .container { padding: 16px 16px 40px; }
-      .hero-card { padding: 20px; }
+      .container { padding: 16px 16px 36px; gap: 14px; }
+      .hero-card { padding: 18px; }
       .url-composer, .upload-row { flex-direction: column; }
       .composer-tools { justify-content: flex-end; }
       .milestones { grid-template-columns: repeat(2, 1fr); }
       .workbench-grid { grid-template-columns: 1fr; }
       .player-column { position: static; max-height: none; }
-      .brand-title { display: none; }
+      #toggleWideBtn { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .topbar { height: 54px; }
+      .topbar-inner { padding: 0 14px; gap: 10px; }
+      .topbar-nav { display: none; }
+      .brand-mark { width: 28px; height: 28px; border-radius: 7px; }
+      .brand-name { font-size: 15px; }
+      .nav-tool-btn { height: 32px; padding: 0 10px; font-size: 12px; }
+      .nav-icon-btn { width: 32px; height: 32px; }
+
+      .container { padding: 12px 12px 28px; gap: 12px; }
+      .hero-card { padding: 15px 14px; border-radius: 14px; }
+      .hero-head { align-items: stretch; gap: 10px; margin-bottom: 12px; }
+      .hero-title-group h1 { font-size: 18px; line-height: 1.3; }
+      .hero-title-group p { font-size: 12.5px; }
+      .mode-tabs { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .mode-tab { justify-content: center; padding: 7px 8px; font-size: 12.5px; white-space: nowrap; }
+
+      .url-composer { padding: 10px 12px; gap: 10px; }
+      .url-textarea { font-size: 14px; min-height: 54px; }
+      .composer-tools { width: 100%; display: flex; gap: 8px; }
+      .composer-tools .cta-btn { flex: 1; justify-content: center; height: 42px; font-size: 14px; padding: 0 14px; }
+      .dropzone { padding: 14px; flex-direction: column; align-items: flex-start; gap: 10px; }
+      .upload-row .cta-btn { width: 100%; justify-content: center; min-height: 44px; height: 44px; }
+
+      .preset-bar { gap: 10px; }
+      .preset-left { width: 100%; gap: 8px; }
+      .depth-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .depth-opt { text-align: center; padding: 6px 8px; font-size: 12px; }
+      .switch-pill { flex: 1; justify-content: center; padding: 6px 10px; font-size: 12px; }
+
+      .showcase-card { padding: 15px 14px; border-radius: 14px; gap: 12px; }
+      .showcase-head h2 { font-size: 16.5px; line-height: 1.35; }
+      .showcase-head p { font-size: 12.5px; }
+      .showcase-head-actions { width: 100%; flex-direction: column; align-items: stretch; gap: 8px; }
+      .showcase-head-actions .cta-btn { width: 100%; justify-content: center; height: 38px; }
+      .sc-controls { padding: 10px 12px; gap: 8px; }
+      .sc-transport-row { gap: 8px; }
+      .sc-play-btn { height: 34px; padding: 0 12px; font-size: 12.5px; }
+      .sc-time { font-size: 12px; min-width: auto; }
+      .sc-range { order: 10; flex: 1 0 100%; min-width: 100%; }
+      .sc-transport-row .ghost-btn { height: 32px; padding: 0 10px; font-size: 11.5px; }
+      .moment-chips { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .moment-chips::-webkit-scrollbar { display: none; }
+      .moment-chips > span, .moment-chip { flex-shrink: 0; }
+
+      .wipe-pair-bar { width: 100%; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 2px; scrollbar-width: none; }
+      .wipe-pair-bar::-webkit-scrollbar { display: none; }
+      .wipe-pair-bar > * { flex-shrink: 0; }
+      .wipe-label { top: 8px; padding: 3px 8px; font-size: 10.5px; max-width: 44%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .wipe-label.left { left: 8px; }
+      .wipe-label.right { right: 8px; }
+      .wipe-knob { width: 34px; height: 34px; font-size: 11px; }
+
+      .summary-banner { padding: 14px; border-radius: 14px; gap: 12px; }
+      .summary-title { font-size: 16px; }
+      .summary-actions { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .summary-actions .ghost-btn { padding: 0 6px; font-size: 11.5px; justify-content: center; height: 34px; white-space: nowrap; }
+
+      .report-nav { padding: 10px 12px; }
+      .view-tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .view-tabs::-webkit-scrollbar { display: none; }
+      .view-tab { flex-shrink: 0; padding: 6px 11px; font-size: 12.5px; }
+      .section-jump-bar { flex-wrap: nowrap; overflow-x: auto; padding: 8px 12px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .section-jump-bar::-webkit-scrollbar { display: none; }
+      .section-jump-bar > * { flex-shrink: 0; }
+
+      .swap-lab, .ai-pack-view, .storyboard-view { padding: 14px; }
+      .swap-hero { padding: 13px; }
+      .swap-preset-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+      .swap-preset-row::-webkit-scrollbar { display: none; }
+      .swap-chip { flex-shrink: 0; font-size: 12px; padding: 5px 11px; }
+      .swap-output-head { flex-wrap: wrap; gap: 8px; }
+      .swap-prompt-box { font-size: 12px; padding: 11px 12px; }
+
+      .modal-backdrop { padding: 10px; }
+      .modal-head, .modal-body, .modal-foot { padding-left: 16px; padding-right: 16px; }
+      .modal-tabs { padding-left: 16px; padding-right: 16px; }
+      .vlm-key-grid { grid-template-columns: 1fr !important; }
+      .modal-foot { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .site-footer { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 11.5px; }
     }
   </style>
 </head>
 <body>
-  <!-- 顶部导航 -->
+  <!-- 顶部毛玻璃导航栏 -->
   <header class="topbar">
-    <div class="brand" onclick="scrollToInput()">
-      <span class="brand-dot"></span>
-      <span class="brand-code">CUTSPEC</span>
-      <span class="brand-divider"></span>
-      <span class="brand-title">片解 · 短视频逆向拆解与复刻台</span>
-    </div>
+    <div class="topbar-inner">
+      <div class="brand" onclick="scrollToInput()" title="回到顶部开始拆解">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+            <path d="M9 4v16" stroke="#ff664b"></path>
+            <path d="M14 9l4 3-4 3V9z" fill="currentColor" stroke="none"></path>
+          </svg>
+        </span>
+        <span class="brand-name">片解</span>
+        <span class="brand-tag">CutSpec</span>
+      </div>
 
-    <div class="topbar-actions">
-      <button class="status-chip" type="button" onclick="scrollToShowcase()" title="查看同一条抖音原片的复刻与换景对比">
-        <span>✨ 实测案例</span>
-      </button>
-      <button class="status-chip" type="button" onclick="openSettings('cookie')" title="管理抖音免风控 Cookie 与 AI 视觉大模型密钥">
-        <span class="status-ind" id="connInd"></span>
-        <span id="connChipText">⚙️ 连接与 AI 设置</span>
-      </button>
-      <button class="icon-btn" type="button" onclick="toggleTheme()" id="themeBtn" title="切换亮色 / 暗色外观">
-        🌙 暗色
-      </button>
+      <nav class="topbar-nav" aria-label="主导航">
+        <button class="nav-link" type="button" onclick="scrollToInput()">视频拆解</button>
+        <button class="nav-link" type="button" onclick="scrollToShowcase()">实测案例</button>
+        <button class="nav-link" type="button" onclick="openFeaturedBreakdown()">拆解蓝图</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="nav-tool-btn" type="button" onclick="openSettings('cookie')" title="管理抖音免风控 Cookie 与 AI 视觉大模型密钥">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <span id="connChipText">设置</span>
+          <span class="status-ind" id="connInd"></span>
+        </button>
+        <button class="nav-icon-btn" type="button" onclick="toggleTheme()" id="themeBtn" aria-label="切换亮色或暗色外观" title="切换亮色 / 暗色外观">
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -2384,7 +2547,7 @@
           <input type="text" id="vlmBaseUrlInput" placeholder="例如：https://ark.cn-beijing.volces.com/api/v3" />
         </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="vlm-key-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div class="form-field">
             <label>API Key</label>
             <input type="password" id="vlmApiKeyInput" placeholder="sk-... 或火山方舟 Key" />
@@ -2460,7 +2623,12 @@
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('rea_theme', theme);
-      document.getElementById('themeBtn').textContent = theme === 'dark' ? '☀️ 亮色' : '🌙 暗色';
+      const moon = document.getElementById('themeIconMoon');
+      const sun = document.getElementById('themeIconSun');
+      if (moon && sun) {
+        moon.classList.toggle('hidden', theme === 'dark');
+        sun.classList.toggle('hidden', theme !== 'dark');
+      }
       if (currentReportEmbedBase) {
         const sep = currentReportEmbedBase.includes('?') ? '&' : '?';
         document.getElementById('reportIframe').src = `${currentReportEmbedBase}${sep}theme=${theme}`;
@@ -2682,9 +2850,9 @@
       const vlmOn = hasConfiguredVlmKey() && useVlm;
       const readyParts = [];
       if (envHasCookieTxt) readyParts.push('抖音');
-      if (vlmOn) readyParts.push('AI 增强');
+      if (vlmOn) readyParts.push('AI');
       ind.classList.toggle('ready', readyParts.length > 0);
-      text.textContent = readyParts.length ? `⚙️ 设置 · ${readyParts.join(' / ')}已就绪` : '⚙️ 连接与 AI 设置';
+      text.textContent = readyParts.length ? `设置 · ${readyParts.join('/')}` : '设置';
     }
 
     async function loadEnvAndHistory() {

@@ -842,6 +842,15 @@ def serve_embedded_report(job_key: str, theme: str = Query("light")) -> HTMLResp
         "cursor:pointer;transition:all .14s;z-index:2}"
         ".cs-copy-btn:hover{border-color:var(--accent);color:var(--accent)}"
         ".cs-copy-btn.copied{background:var(--accent);border-color:var(--accent);color:#fff}"
+        "@media (max-width:640px){"
+        ".layout{padding:12px 12px 24px!important}"
+        ".hero{padding:20px 16px!important;border-radius:12px!important}"
+        ".say:first-child p{font-size:18px!important;line-height:1.45!important}"
+        ".card{padding:16px 14px!important;margin:12px 0!important;border-radius:12px!important}"
+        ".part{margin:24px 0 6px!important}.part h1{font-size:19px!important}"
+        "h2{font-size:17px!important}table{font-size:12px!important}th,td{padding:7px 8px!important}"
+        "pre.prompt{font-size:12px!important;padding:38px 12px 12px!important}"
+        "}"
         "</style>"
     )
     if "</head>" in html:
