@@ -1882,6 +1882,47 @@
       font-weight: 700;
     }
 
+    /* 未开启 AI 视觉时的温和升级横幅 */
+    .vlm-upgrade-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 18px;
+      background: var(--warn-soft);
+      border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+      font-size: 12.5px;
+      color: var(--fg);
+    }
+    .featured-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      vertical-align: middle;
+    }
+    .generic-rule-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .generic-rule-row input {
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--fg);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .generic-rule-row input:focus { border-color: var(--accent); }
+
     /* 底部品牌收口 Footer */
     .site-footer {
       margin-top: 8px;
@@ -1969,8 +2010,9 @@
 
       .summary-banner { padding: 14px; border-radius: 14px; gap: 12px; }
       .summary-title { font-size: 16px; }
-      .summary-actions { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-      .summary-actions .ghost-btn { padding: 0 6px; font-size: 11.5px; justify-content: center; height: 34px; white-space: nowrap; }
+      .summary-actions { width: 100%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .summary-actions .ghost-btn { padding: 0 8px; font-size: 11.5px; justify-content: center; height: 34px; white-space: nowrap; }
+      .generic-rule-row { grid-template-columns: 1fr; }
 
       .report-nav { padding: 10px 12px; }
       .view-tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
@@ -2333,8 +2375,9 @@
           <div class="meta-tags" id="resMetaTags"></div>
         </div>
         <div class="summary-actions">
-          <button class="ghost-btn" type="button" onclick="printReport()">🖨️ 打印 / 导出 PDF</button>
-          <a class="ghost-btn" id="openStandaloneLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;">↗ 独立页面阅读</a>
+          <button class="ghost-btn" type="button" onclick="copyAllPrompts()">📋 复制全部提示词</button>
+          <button class="ghost-btn" type="button" onclick="printReport()">🖨️ 打印 / PDF</button>
+          <a class="ghost-btn" id="openStandaloneLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;">↗ 独立阅读</a>
           <button class="ghost-btn" type="button" onclick="scrollToInput()">➕ 拆解新视频</button>
         </div>
       </div>
@@ -2370,7 +2413,7 @@
               <button class="view-tab active" id="viewTabReport" type="button" onclick="switchReportTab('report')">
                 📊 完整拆解蓝图
               </button>
-              <button class="view-tab hidden" id="viewTabSwap" type="button" onclick="switchReportTab('swap')">
+              <button class="view-tab" id="viewTabSwap" type="button" onclick="switchReportTab('swap')">
                 🔄 局部变量改写台
               </button>
               <button class="view-tab" id="viewTabAi" type="button" onclick="switchReportTab('ai')">
@@ -2385,57 +2428,79 @@
             </button>
           </div>
 
-          <!-- Tab 1: 横向章节跳转条 + 无缝全宽内嵌报告 -->
+          <!-- Tab 1: 横向章节跳转条 + 未开 AI 引导 + 无缝全宽内嵌报告 -->
           <div id="paneReport">
+            <div class="vlm-upgrade-bar hidden" id="vlmUpgradeBanner">
+              <span>🔬 当前报告为<b>本地物理信号快速取证</b>模式，实拍/AI 区分与逐镜提示词反推受限。配置 AI 视觉模型后重拆可解锁 99% 精度。</span>
+              <button class="ghost-btn" type="button" style="height:30px; font-size:12px;" onclick="openSettings('vlm')">✨ 配置 AI 视觉增强</button>
+            </div>
             <div class="section-jump-bar hidden" id="sectionJumpBar"></div>
             <iframe id="reportIframe" class="report-iframe" title="视频逆向拆解报告" onload="syncIframeHeight()"></iframe>
           </div>
 
-          <!-- Tab 2: 局部变量改写台（打通三视频换景与提示词生成闭环） -->
+          <!-- Tab 2: 局部变量改写台（精选案例 4 预设 + 任意视频通用批量改写） -->
           <div id="paneSwap" class="swap-lab hidden">
-            <div class="swap-hero">
-              <div>
-                <strong style="font-size:15px;">🔄 局部变量改写实验室：锁定主体与运镜，秒换场景变量</strong>
-                <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">选择下方预设或输入任意新场景，系统自动高亮展示被替换的环境变量词，并即时生成可直接复制的首帧图与视频提示词。</p>
-              </div>
-              <div class="swap-lock-row">
-                <span style="color:var(--muted); font-weight:600;">已锁定核心结构：</span>
-                <span class="lock-badge">🔒 骑士造型（黑金盔 / 白靴 / 经幡背包）</span>
-                <span class="lock-badge">🔒 黑色仿赛摩托</span>
-                <span class="lock-badge">🔒 10s FPV 运镜与 6.3s 出画节奏</span>
-              </div>
-              <div class="swap-preset-row">
-                <button class="swap-chip active" type="button" onclick="applySwapPreset(this, 'aurora')">🌌 北极极光雪夜（视频③同款）</button>
-                <button class="swap-chip" type="button" onclick="applySwapPreset(this, 'cyber')">🌃 赛博霓虹东京雨夜</button>
-                <button class="swap-chip" type="button" onclick="applySwapPreset(this, 'desert')">🏜️ 敦煌大漠赤红落日</button>
-                <button class="swap-chip" type="button" onclick="applySwapPreset(this, 'sakura')">🌸 樱花海岸蓝调黄昏</button>
-              </div>
-              <div class="swap-inputs">
-                <div class="form-field">
-                  <label>替换目标场景（可自由改写）</label>
-                  <input type="text" id="swapSceneInput" oninput="renderSwapPrompts()" />
+            <div id="swapFeaturedPanel" style="display:flex; flex-direction:column; gap:18px;">
+              <div class="swap-hero">
+                <div>
+                  <strong style="font-size:15px;">🔄 局部变量改写实验室：锁定主体与运镜，秒换场景变量</strong>
+                  <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">选择下方预设或输入任意新场景，系统自动高亮展示被替换的环境变量词，并即时生成可直接复制的首帧图与视频提示词。</p>
                 </div>
-                <div class="form-field">
-                  <label>替换光影与色彩氛围</label>
-                  <input type="text" id="swapLightInput" oninput="renderSwapPrompts()" />
+                <div class="swap-lock-row">
+                  <span style="color:var(--muted); font-weight:600;">已锁定核心结构：</span>
+                  <span class="lock-badge">🔒 骑士造型（黑金盔 / 白靴 / 经幡背包）</span>
+                  <span class="lock-badge">🔒 黑色仿赛摩托</span>
+                  <span class="lock-badge">🔒 10s FPV 运镜与 6.3s 出画节奏</span>
                 </div>
+                <div class="swap-preset-row">
+                  <button class="swap-chip active" type="button" onclick="applySwapPreset(this, 'aurora')">🌌 北极极光雪夜（视频③同款）</button>
+                  <button class="swap-chip" type="button" onclick="applySwapPreset(this, 'cyber')">🌃 赛博霓虹东京雨夜</button>
+                  <button class="swap-chip" type="button" onclick="applySwapPreset(this, 'desert')">🏜️ 敦煌大漠赤红落日</button>
+                  <button class="swap-chip" type="button" onclick="applySwapPreset(this, 'sakura')">🌸 樱花海岸蓝调黄昏</button>
+                </div>
+                <div class="swap-inputs">
+                  <div class="form-field">
+                    <label>替换目标场景（可自由改写）</label>
+                    <input type="text" id="swapSceneInput" oninput="renderSwapPrompts()" />
+                  </div>
+                  <div class="form-field">
+                    <label>替换光影与色彩氛围</label>
+                    <input type="text" id="swapLightInput" oninput="renderSwapPrompts()" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="swap-output-card">
+                <div class="swap-output-head">
+                  <strong>① 改写后的首帧参考图提示词（绿色高亮为替换变量）</strong>
+                  <button class="ghost-btn" type="button" style="height:32px;" onclick="copySwappedPrompt('img')">📋 一键复制首帧提示词</button>
+                </div>
+                <div class="swap-prompt-box" id="swapImgPromptOut"></div>
+              </div>
+
+              <div class="swap-output-card">
+                <div class="swap-output-head">
+                  <strong>② 改写后的 MiniMax H3 / H3 Max 完整视频提示词</strong>
+                  <button class="cta-btn" type="button" style="height:34px; padding:0 14px; font-size:12.5px;" onclick="copySwappedPrompt('vid')">📋 一键复制视频提示词</button>
+                </div>
+                <div class="swap-prompt-box" id="swapVidPromptOut"></div>
               </div>
             </div>
 
-            <div class="swap-output-card">
-              <div class="swap-output-head">
-                <strong>① 改写后的首帧参考图提示词（绿色高亮为替换变量）</strong>
-                <button class="ghost-btn" type="button" style="height:32px;" onclick="copySwappedPrompt('img')">📋 一键复制首帧提示词</button>
+            <!-- 通用视频逐镜变量批量替换改写台 -->
+            <div id="swapGenericPanel" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+              <div class="swap-hero">
+                <div>
+                  <strong style="font-size:15px;">🔄 通用逐镜变量替换改写台（适用于任意拆解视频）</strong>
+                  <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">输入要替换的主角、产品或场景关键词，自动批量改写下方全片所有镜头的提示词与复刻要点，改完一键复制拿走。</p>
+                </div>
+                <div id="genericRulesBox" style="display:flex; flex-direction:column; gap:8px;"></div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                  <button class="ghost-btn" type="button" style="height:32px;" onclick="addGenericSwapRule()">＋ 添加替换规则</button>
+                  <button class="cta-btn" type="button" style="height:34px; padding:0 14px; font-size:12.5px;" onclick="copyGenericSwappedPrompts()">📋 一键复制改写后的全部镜头提示词</button>
+                </div>
               </div>
-              <div class="swap-prompt-box" id="swapImgPromptOut"></div>
-            </div>
-
-            <div class="swap-output-card">
-              <div class="swap-output-head">
-                <strong>② 改写后的 MiniMax H3 / H3 Max 完整视频提示词</strong>
-                <button class="cta-btn" type="button" style="height:34px; padding:0 14px; font-size:12.5px;" onclick="copySwappedPrompt('vid')">📋 一键复制视频提示词</button>
-              </div>
-              <div class="swap-prompt-box" id="swapVidPromptOut"></div>
+              <div id="genericSwapList" style="display:flex; flex-direction:column; gap:12px;"></div>
             </div>
           </div>
 
@@ -2505,7 +2570,7 @@
 
         <div class="form-field">
           <label>拉片连接方式</label>
-          <select id="cookieModeSelect" onchange="localStorage.setItem('rea_cookie_mode', this.value)">
+          <select id="cookieModeSelect" onchange="localStorage.setItem('cutspec_cookie_mode', this.value)">
             <option value="auto">智能自动（优先使用已保存 Cookie → 公开直连 → 本地浏览器）</option>
             <option value="cookies_txt">仅使用下方保存的 cookies.txt（推荐）</option>
             <option value="firefox">直接读取本机 Firefox 浏览器登录态</option>
@@ -2578,7 +2643,7 @@
     const TIPS = [
       '💡 小贴士：拆解完成后，点击左侧任意分镜卡片即可让原片自动跳到对应镜头。',
       '💡 小贴士：开启播放器下方的「单镜循环」，可以反复观察 1~2 秒的转场与光影细节。',
-      '💡 小贴士：拆解生成的 VIDEO.md 可一键复制发给豆包或 Claude，快速改写成你自己的拍摄脚本。',
+      '💡 小贴士：拆解生成的结构化拆解包可一键复制发给豆包或 Claude，快速改写成你自己的拍摄脚本。',
       '💡 小贴士：相同抖音链接会自动缓存结果，下次打开零等待秒出报告。'
     ];
 
@@ -2588,6 +2653,21 @@
     let enableStems = false;
     let envHasVlmKey = false;
     let envHasCookieTxt = false;
+    let isPublicMode = false;
+
+    function readCutSpecKey(name, legacyName, fallback = '') {
+      const val = localStorage.getItem(name);
+      if (val !== null) return val;
+      if (legacyName) {
+        const old = localStorage.getItem(legacyName);
+        if (old !== null) {
+          localStorage.setItem(name, old);
+          localStorage.removeItem(legacyName);
+          return old;
+        }
+      }
+      return fallback;
+    }
 
     let pollTimer = null;
     let elapsedTimer = null;
@@ -2622,7 +2702,8 @@
     /* 亮暗主题同步（含无缝内嵌报告同步） */
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('rea_theme', theme);
+      localStorage.setItem('cutspec_theme', theme);
+      localStorage.removeItem('rea_theme');
       const moon = document.getElementById('themeIconMoon');
       const sun = document.getElementById('themeIconSun');
       if (moon && sun) {
@@ -2765,7 +2846,7 @@
     /* 环境与设置弹窗 */
     function openSettings(tab = 'cookie') {
       document.getElementById('settingsModal').classList.remove('hidden');
-      switchModalTab(tab);
+      switchModalTab(isPublicMode ? 'vlm' : tab);
     }
 
     function closeSettings() {
@@ -2789,21 +2870,21 @@
     }
 
     function restoreLocalSettings() {
-      const savedTheme = localStorage.getItem('rea_theme') || 'light';
+      const savedTheme = readCutSpecKey('cutspec_theme', 'rea_theme', 'light');
       applyTheme(savedTheme);
 
-      document.getElementById('cookieModeSelect').value = localStorage.getItem('rea_cookie_mode') || 'auto';
-      document.getElementById('geminiKeyInput').value = localStorage.getItem('rea_gemini_key') || '';
-      document.getElementById('vlmBaseUrlInput').value = localStorage.getItem('rea_vlm_base') || '';
-      document.getElementById('vlmApiKeyInput').value = localStorage.getItem('rea_vlm_key') || '';
-      document.getElementById('vlmModelInput').value = localStorage.getItem('rea_vlm_model') || '';
+      document.getElementById('cookieModeSelect').value = readCutSpecKey('cutspec_cookie_mode', 'rea_cookie_mode', 'auto');
+      document.getElementById('geminiKeyInput').value = readCutSpecKey('cutspec_gemini_key', 'rea_gemini_key', '');
+      document.getElementById('vlmBaseUrlInput').value = readCutSpecKey('cutspec_vlm_base', 'rea_vlm_base', '');
+      document.getElementById('vlmApiKeyInput').value = readCutSpecKey('cutspec_vlm_key', 'rea_vlm_key', '');
+      document.getElementById('vlmModelInput').value = readCutSpecKey('cutspec_vlm_model', 'rea_vlm_model', '');
     }
 
     function saveVlmSettings() {
-      localStorage.setItem('rea_gemini_key', document.getElementById('geminiKeyInput').value.trim());
-      localStorage.setItem('rea_vlm_base', document.getElementById('vlmBaseUrlInput').value.trim());
-      localStorage.setItem('rea_vlm_key', document.getElementById('vlmApiKeyInput').value.trim());
-      localStorage.setItem('rea_vlm_model', document.getElementById('vlmModelInput').value.trim());
+      localStorage.setItem('cutspec_gemini_key', document.getElementById('geminiKeyInput').value.trim());
+      localStorage.setItem('cutspec_vlm_base', document.getElementById('vlmBaseUrlInput').value.trim());
+      localStorage.setItem('cutspec_vlm_key', document.getElementById('vlmApiKeyInput').value.trim());
+      localStorage.setItem('cutspec_vlm_model', document.getElementById('vlmModelInput').value.trim());
 
       const ready = hasConfiguredVlmKey();
       useVlm = ready;
@@ -2861,18 +2942,31 @@
         const data = await res.json();
         envHasCookieTxt = !!data.has_cookies_txt;
         envHasVlmKey = !!data.has_env_vlm_key;
+        isPublicMode = !!data.public_mode;
 
-        if (hasConfiguredVlmKey() && localStorage.getItem('rea_vlm_init') !== '1') {
+        if (isPublicMode) {
+          document.getElementById('mTabCookie').classList.add('hidden');
+          document.getElementById('mPaneCookie').classList.add('hidden');
+        }
+        if (data.max_upload_mb && data.max_duration_s) {
+          const maxMin = Math.round(data.max_duration_s / 60);
+          const upSub = document.getElementById('uploadSub');
+          if (upSub && !document.getElementById('videoFileInput').files.length) {
+            upSub.textContent = `支持 MP4 / MOV / WEBM · 单条 ≤ ${data.max_upload_mb} MB / ${maxMin} 分钟（作为链接限流时的稳定通道）`;
+          }
+        }
+
+        if (hasConfiguredVlmKey() && readCutSpecKey('cutspec_vlm_init', 'rea_vlm_init', '') !== '1') {
           useVlm = true;
           document.getElementById('pillVlm').classList.add('on');
-          localStorage.setItem('rea_vlm_init', '1');
+          localStorage.setItem('cutspec_vlm_init', '1');
         } else if (hasConfiguredVlmKey()) {
           useVlm = true;
           document.getElementById('pillVlm').classList.add('on');
         }
 
         document.getElementById('sysEnvFoot').textContent =
-          `本地媒体引擎：ffmpeg ${data.ffmpeg ? '已就绪' : '未安装'} · Python ${data.python}`;
+          `本地媒体引擎：ffmpeg ${data.ffmpeg ? '已就绪' : '未安装'} · 并发上限 ${data.max_workers || 2} 路`;
         refreshStatusChips();
         const historyItems = data.history || [];
         renderHistoryGallery(historyItems);
@@ -2906,15 +3000,19 @@
           item.shot_count ? `${item.shot_count} 镜` : '',
           item.duration ? `${item.duration}s` : ''
         ].filter(Boolean).join(' · ') || '点击打开报告';
+        const featuredBadge = item.is_featured ? `<span class="featured-tag">官方精选</span>` : '';
+        const delBtn = item.is_featured
+          ? ''
+          : `<button class="history-del" type="button" title="删除该条记录" onclick="deleteHistoryItem(event, '${escapeAttr(item.job_key)}')">×</button>`;
 
         return `
           <div class="history-card ${activeCls}" onclick="openHistoryItem('${escapeAttr(item.job_key)}')">
             ${thumb}
             <div class="history-body">
-              <div class="history-title" title="${escapeAttr(item.title)}">${escapeHtml(item.title)}</div>
+              <div class="history-title" title="${escapeAttr(item.title)}">${escapeHtml(item.title)}${featuredBadge}</div>
               <div class="history-sub" title="${escapeAttr(subInfo)}">${escapeHtml(subInfo)}</div>
             </div>
-            <button class="history-del" type="button" title="删除该条记录" onclick="deleteHistoryItem(event, '${escapeAttr(item.job_key)}')">×</button>
+            ${delBtn}
           </div>
         `;
       }).join('');
@@ -3221,7 +3319,10 @@
         document.getElementById('videoStage').classList.add('hidden');
       }
 
-      document.getElementById('videomdPre').textContent = currentVideomdText || '（未找到 VIDEO.md 内容）';
+      document.getElementById('videomdPre').textContent = currentVideomdText || '（暂无结构化拆解包内容）';
+
+      // 若未开启 AI 视觉复核，在报告顶部展示柔和的升级引导横幅
+      document.getElementById('vlmUpgradeBanner').classList.toggle('hidden', !!digest.vlm_used);
 
       const sbTab = document.getElementById('viewTabStoryboard');
       if (digest.storyboard_url) {
@@ -3232,12 +3333,14 @@
         sbTab.classList.add('hidden');
       }
 
-      const swapTab = document.getElementById('viewTabSwap');
-      if (data.job_key === 'douyin_7719646212353598547') {
-        swapTab.classList.remove('hidden');
+      // 局部变量改写台现对所有视频开放（精选案例走 4 预设，其他视频走通用逐镜关键词改写）
+      const isFeatured = data.job_key === 'douyin_7719646212353598547';
+      document.getElementById('swapFeaturedPanel').classList.toggle('hidden', !isFeatured);
+      document.getElementById('swapGenericPanel').classList.toggle('hidden', isFeatured);
+      if (isFeatured) {
         initSwapLabIfNeeded();
       } else {
-        swapTab.classList.add('hidden');
+        initGenericSwapLab(currentShots);
       }
 
       switchReportTab('report');
@@ -3570,6 +3673,139 @@
       });
     }
 
+    /* 通用逐镜关键词替换改写台（支持用户自己上传/拆解的任意视频） */
+    let genericSwapRules = [{ from: '', to: '' }];
+    let genericSwappedAllPlain = '';
+
+    function initGenericSwapLab(shots) {
+      genericSwapRules = [{ from: '', to: '' }];
+      renderGenericRulesUI();
+      renderGenericSwapOutputs();
+    }
+
+    function addGenericSwapRule() {
+      genericSwapRules.push({ from: '', to: '' });
+      renderGenericRulesUI();
+    }
+
+    function removeGenericSwapRule(idx) {
+      if (genericSwapRules.length <= 1) {
+        genericSwapRules = [{ from: '', to: '' }];
+      } else {
+        genericSwapRules.splice(idx, 1);
+      }
+      renderGenericRulesUI();
+      renderGenericSwapOutputs();
+    }
+
+    function renderGenericRulesUI() {
+      const box = document.getElementById('genericRulesBox');
+      box.innerHTML = genericSwapRules.map((r, idx) => `
+        <div class="generic-rule-row">
+          <input type="text" value="${escapeAttr(r.from)}" placeholder="原词（如：机场 / 男主角 / 咖啡）" oninput="onGenericRuleChange(${idx}, 'from', this.value)" />
+          <span style="text-align:center;color:var(--muted);font-size:12px;">替换为 →</span>
+          <input type="text" value="${escapeAttr(r.to)}" placeholder="新词（如：雪山车站 / 女主角 / 绿茶）" oninput="onGenericRuleChange(${idx}, 'to', this.value)" />
+          <button class="ghost-btn" type="button" style="height:32px;padding:0 10px;" onclick="removeGenericSwapRule(${idx})" title="删除此规则">×</button>
+        </div>
+      `).join('');
+    }
+
+    function onGenericRuleChange(idx, field, val) {
+      if (!genericSwapRules[idx]) return;
+      genericSwapRules[idx][field] = val;
+      renderGenericSwapOutputs();
+    }
+
+    function applyRulesToText(rawText, rules) {
+      let plain = rawText;
+      let html = escapeHtml(rawText);
+      rules.forEach(r => {
+        const f = (r.from || '').trim();
+        const t = (r.to || '').trim();
+        if (!f || !t) return;
+        const escF = f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        plain = plain.replace(new RegExp(escF, 'g'), t);
+        const escHtmlF = escapeHtml(f).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        html = html.replace(new RegExp(escHtmlF, 'g'), `<mark class="swap-hl">${escapeHtml(t)}</mark>`);
+      });
+      return { plain, html };
+    }
+
+    function renderGenericSwapOutputs() {
+      const list = document.getElementById('genericSwapList');
+      if (!currentShots || !currentShots.length) {
+        genericSwappedAllPlain = '';
+        list.innerHTML = `<div class="swap-output-card" style="color:var(--muted);font-size:13px;">当前视频尚未提取到分镜提示词。</div>`;
+        return;
+      }
+      const chunksPlain = [];
+      list.innerHTML = currentShots.map((sh) => {
+        const baseText = (sh.prompt && sh.prompt.trim())
+          ? sh.prompt.trim()
+          : `镜头 #${String(sh.index).padStart(2, '0')}（${fmtTime(sh.start)}–${fmtTime(sh.end)} · ${sh.label_zh}）：${(sh.evidence && sh.evidence[0]) || '按原片景别与节奏复刻'}`;
+        const { plain, html } = applyRulesToText(baseText, genericSwapRules);
+        chunksPlain.push(`[镜头 #${String(sh.index).padStart(2, '0')} | ${fmtTime(sh.start)}-${fmtTime(sh.end)} | ${sh.label_zh}]\n${plain}`);
+        return `
+          <div class="swap-output-card">
+            <div class="swap-output-head">
+              <strong>镜头 #${String(sh.index).padStart(2, '0')} · ${fmtTime(sh.start)}–${fmtTime(sh.end)} · ${escapeHtml(sh.label_zh)}</strong>
+              <button class="ghost-btn" type="button" style="height:30px;font-size:12px;" onclick="copySinglePlainText(this)" data-copy="${escapeAttr(plain)}">📋 复制</button>
+            </div>
+            <div class="swap-prompt-box">${html}</div>
+          </div>
+        `;
+      }).join('');
+      genericSwappedAllPlain = chunksPlain.join('\n\n');
+    }
+
+    function copySinglePlainText(btn) {
+      const txt = btn.getAttribute('data-copy') || '';
+      if (!txt) return;
+      navigator.clipboard.writeText(txt).then(() => showToast('✓ 已复制该镜改写提示词'));
+    }
+
+    function copyGenericSwappedPrompts() {
+      if (!genericSwappedAllPlain) return;
+      navigator.clipboard.writeText(genericSwappedAllPlain).then(() => {
+        showToast('✓ 已复制改写后的全部镜头提示词');
+      });
+    }
+
+    /* 一键复制当前报告全部提示词清单 */
+    function copyAllPrompts() {
+      const collected = [];
+      try {
+        const iframe = document.getElementById('reportIframe');
+        const doc = iframe.contentDocument || iframe.contentWindow.document;
+        if (doc) {
+          doc.querySelectorAll('pre.prompt').forEach((pre, idx) => {
+            const clone = pre.cloneNode(true);
+            clone.querySelectorAll('.cs-copy-btn').forEach(b => b.remove());
+            const txt = clone.textContent.trim();
+            if (txt && !collected.includes(txt)) {
+              collected.push(`### 提示词 ${idx + 1}\n${txt}`);
+            }
+          });
+        }
+      } catch {}
+
+      if (!collected.length && currentShots && currentShots.length) {
+        currentShots.forEach(sh => {
+          if (sh.prompt && sh.prompt.trim()) {
+            collected.push(`[镜头 #${String(sh.index).padStart(2, '0')} | ${fmtTime(sh.start)}-${fmtTime(sh.end)}]\n${sh.prompt.trim()}`);
+          }
+        });
+      }
+
+      if (!collected.length) {
+        showToast('当前离线快速模式暂未生成 AI 提示词，开启 AI 视觉增强后可自动反推');
+        return;
+      }
+      navigator.clipboard.writeText(collected.join('\n\n')).then(() => {
+        showToast(`✓ 已复制全片 ${collected.length} 段提示词到剪贴板`);
+      });
+    }
+
     function toggleWideMode() {
       const grid = document.getElementById('workbenchGrid');
       const col = document.getElementById('playerColumn');
@@ -3736,7 +3972,7 @@
       applyShowcaseAudioState();
     }
 
-    function switchShowcaseView(view) {
+    function switchShowcaseView(view, opts = {}) {
       if (showcaseView === view) return;
       const prevVids = getActiveShowcaseVideos();
       const curT = prevVids[0] ? (prevVids[0].currentTime || 0) : 0;
@@ -3751,8 +3987,8 @@
       document.getElementById('showcaseWipeView').classList.toggle('hidden', view !== 'wipe');
 
       const nextVids = getActiveShowcaseVideos();
-      // 切到滑动卷帘对比时自动开始静音同步播放，用户上手拖卷帘即见动态对切
-      const shouldAutoPlay = wasPlaying || view === 'wipe';
+      // 用户主动切到滑动卷帘对比时自动开始静音同步播放；手机首屏默认切入时不自动耗流量播放
+      const allowAutoPlay = opts.autoPlay !== undefined ? opts.autoPlay : (wasPlaying || view === 'wipe');
       if (view === 'wipe' && !wasPlaying) {
         showcaseMuted = true;
       }
@@ -3761,9 +3997,9 @@
         if (!v) return;
         v.playbackRate = showcaseRate;
         v.currentTime = curT;
-        if (shouldAutoPlay) v.play().catch(() => {});
+        if (allowAutoPlay) v.play().catch(() => {});
       });
-      showcasePlaying = shouldAutoPlay;
+      showcasePlaying = allowAutoPlay;
       updateShowcasePlayUI();
     }
 
@@ -3906,6 +4142,10 @@
     }
 
     restoreLocalSettings();
+    // 手机竖屏访问时默认展示「滑动卷帘对比」，让访客单指即可直观划开日照金山与极光雪夜
+    if (window.innerWidth <= 768) {
+      switchShowcaseView('wipe', { autoPlay: false });
+    }
     loadEnvAndHistory();
   </script>
 </body>

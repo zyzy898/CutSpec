@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="generator" content="MuseVideo"><title>拆解：source.mp4 · MUSEVIDEO</title><style>
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="script-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="generator" content="CutSpec"><title>拆解：source.mp4 · CUTSPEC</title><style>
 :root{--bg:#f4f2ec;--fg:#191b20;--muted:#6b6d75;--card:#fffefb;--line:#e3dfd5;--soft:#f1eee6;--accent:#e8452c;--accent-soft:#fdeae5;--ink:#14161b;--wm:none;--wm:none}
 @media (prefers-color-scheme:dark){:root{--bg:#101216;--fg:#ecebe7;--muted:#9a9ca5;--card:#191c22;--line:#2b2f37;--soft:#22262d;--accent:#ff6b4f;--accent-soft:#3a211c;--ink:#07080a;--wm:none;--wm-hero:none}}
 *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -42,7 +42,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
 .stems div{margin:6px 0} audio{vertical-align:middle;max-width:100%}
 .credit{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:28px 0 8px;padding:16px 2px;border-top:1px solid var(--line);color:var(--muted);font-size:12px} .credit b{color:var(--fg);letter-spacing:.12em}
 @media screen and (max-width:920px){.layout{display:block;padding:12px}.toc{display:none}.brand{padding:0 16px}.brand span{display:none}.hero{padding:24px 20px}.say:first-child p{font-size:22px}.stats{grid-template-columns:repeat(2,1fr)}.card{padding:18px 16px}.part h1{font-size:21px}}
-@page{size:A4;margin:15mm 13mm 17mm;@bottom-left{content:"MUSEVIDEO  ·  视频逆向拆解与复刻报告";color:#85878f;font-size:8pt}@bottom-right{content:counter(page) " / " counter(pages);color:#85878f;font-size:8pt}}
+@page{size:A4;margin:15mm 13mm 17mm;@bottom-left{content:"CUTSPEC 片解  ·  视频逆向拆解与复刻蓝图";color:#85878f;font-size:8pt}@bottom-right{content:counter(page) " / " counter(pages);color:#85878f;font-size:8pt}}
 @media print{:root{--bg:#fff;--fg:#191b20;--muted:#5d5f67;--card:#fff;--line:#dcd8ce;--soft:#f4f1ea;--accent:#d63d25;--ink:#14161b;--wm:none;--wm:none}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact} html{scroll-behavior:auto} body{font-size:11.5px;line-height:1.62}
 .brand,.toc,audio,.stems{display:none}.layout{display:block;max-width:none;padding:0}
@@ -50,7 +50,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:600}
 .part{break-after:avoid;margin-top:20px} .part h1{font-size:20px} h2{font-size:15px}h3{font-size:13px} h2,h3,h4{break-after:avoid}
 img.sb{max-height:160mm;width:auto;margin:8px auto} tr,img,pre{break-inside:avoid}.tw{overflow:visible} table{font-size:10px} th,td{padding:5px 7px}
 details{padding:0;border:0} summary{color:var(--fg)} a{color:inherit}}
-</style></head><body><div class='brand'><span class='logo'><i></i>MUSEVIDEO</span><span>视频逆向拆解与复刻报告</span></div><div class='layout'><nav class='toc' aria-label='contents'><div>第一部分</div><a href='#s1'>制作链路速览</a><a href='#s2'>内容与结构</a><a href='#s3'>分镜表</a><a href='#s4'>角色、场景与道具</a><a href='#s5'>声音</a><a href='#s6'>不确定点</a><div>第二部分</div><a href='#s7'>自己复刻：按这个顺序做</a><a href='#s8'>附录</a></nav><main>
+</style><link rel="icon" href="/favicon.ico"></head><body><div class='brand'><span class='logo'><i></i>CUTSPEC</span><span>片解 · 视频逆向拆解与复刻蓝图</span></div><div class='layout'><nav class='toc' aria-label='contents'><div>第一部分</div><a href='#s1'>制作链路速览</a><a href='#s2'>内容与结构</a><a href='#s3'>分镜表</a><a href='#s4'>角色、场景与道具</a><a href='#s5'>声音</a><a href='#s6'>不确定点</a><div>第二部分</div><a href='#s7'>自己复刻：按这个顺序做</a><a href='#s8'>附录</a></nav><main>
 <header class='hero'><h1>这条视频是怎么做的</h1><div class='src'>source.mp4</div>
 <div class='says'><div class='say'><span>怎么做的</span><p>实拍还是 AI 待确认 100%</p></div></div>
 <div class='stats'><div><b>0:20</b><span>时长</span></div><div><b>16:9</b><span>横屏</span></div><div><b>9</b><span>镜头</span></div><div><b>2.3s</b><span>平均镜长</span></div></div>
@@ -107,7 +107,7 @@ details{padding:0;border:0} summary{color:var(--fg)} a{color:inherit}}
 </section>
 <section class='card' id='s6'><h2>不确定点</h2>
 <ul>
-<li>VLM 没有生效（未开 VLM；实拍/AI/3D 的区分只靠像素统计，可信度有限。能看图的 agent：运行 muse-video review 逐镜看图并 apply-review 并入；否则建议配置 VLM：设置 GEMINI_API_KEY 直接用 Gemini；用其他多模态模型（GPT-4o、豆包、Qwen-VL 等）时，设置 REA_VLM_BASE_URL、REA_VLM_API_KEY、REA_VLM_MODEL。配好后加 --vlm 重跑）：实拍 / AI / 3D 的区分只靠信号取证，建议配置多模态模型后加 --vlm 重跑，或由 agent 看图复核</li>
+<li>VLM 没有生效（本次采用本地物理信号快速取证；如需更精准区分实拍与 AI 并自动反推逐镜提示词，请点击右上角「设置」配置 AI 视觉模型后重新拆解。</li>
 <li>镜头 #1（0.0–3.7s）：AI 还是实拍待确认：没有 24fps 源的重复帧、没有 AIGC 或生成工具标识，判 AI 主要靠画面干净、传感器噪声少；从平台下载、重新压缩过的实拍也会这样，需要看图确认</li>
 <li>镜头 #2（3.7–5.8s）：AI 还是 24p 相机实拍 / 影视片段待确认：只有帧率证据（24fps 源，电影和电视剧也是这个帧率）、没有 AIGC 标识，需要看图确认</li>
 <li>镜头 #3（5.8–7.6s）：AI 还是 24p 相机实拍 / 影视片段待确认：只有帧率证据（24fps 源，电影和电视剧也是这个帧率）、没有 AIGC 标识，需要看图确认</li>
@@ -462,4 +462,4 @@ non_diegetic_music: N/A
 <li>完整数据在 <code>breakdown.json</code>；给模型读的拆片包从 <code>VIDEO.md</code> 开始。</li>
 </ul>
 </section>
-<footer class='credit'><span><b>MUSEVIDEO</b> · 视频逆向拆解报告</span></footer></main></div></body></html>
+<footer class='credit'><span><b>CUTSPEC</b> · 视频逆向拆解报告</span></footer></main></div></body></html>
