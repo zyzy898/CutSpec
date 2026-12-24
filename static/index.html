@@ -1932,7 +1932,7 @@
       .mode-tab { justify-content: center; padding: 7px 8px; font-size: 12.5px; white-space: nowrap; }
 
       .url-composer { padding: 10px 12px; gap: 10px; }
-      .url-textarea { font-size: 14px; min-height: 54px; }
+      .url-textarea { font-size: 13.5px; min-height: 70px; line-height: 1.5; }
       .composer-tools { width: 100%; display: flex; gap: 8px; }
       .composer-tools .cta-btn { flex: 1; justify-content: center; height: 42px; font-size: 14px; padding: 0 14px; }
       .dropzone { padding: 14px; flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -1951,10 +1951,10 @@
       .showcase-head-actions .cta-btn { width: 100%; justify-content: center; height: 38px; }
       .sc-controls { padding: 10px 12px; gap: 8px; }
       .sc-transport-row { gap: 8px; }
-      .sc-play-btn { height: 34px; padding: 0 12px; font-size: 12.5px; }
-      .sc-time { font-size: 12px; min-width: auto; }
+      .sc-play-btn { height: 34px; padding: 0 11px; font-size: 12px; }
+      .sc-time { font-size: 11.5px; min-width: auto; }
       .sc-range { order: 10; flex: 1 0 100%; min-width: 100%; }
-      .sc-transport-row .ghost-btn { height: 32px; padding: 0 10px; font-size: 11.5px; }
+      .sc-transport-row .ghost-btn { height: 32px; padding: 0 9px; font-size: 11.5px; }
       .moment-chips { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
       .moment-chips::-webkit-scrollbar { display: none; }
       .moment-chips > span, .moment-chip { flex-shrink: 0; }
@@ -2120,7 +2120,7 @@
               ⚡ 快速拆解（推荐）
             </button>
             <button class="depth-opt" id="depthFullBtn" type="button" onclick="setDepthMode(false)" title="额外识别整片逐句字幕、花字与贴纸时间轴">
-              🎬 深度全拆（含字幕花字）
+              🎬 深度全拆（含字幕）
             </button>
           </div>
 
@@ -2263,11 +2263,11 @@
           </button>
           <span class="sc-time" id="scTimeLabel">00:00.0 / 00:10.0</span>
           <input class="sc-range" id="scRange" type="range" min="0" max="10" step="0.05" value="0" oninput="onScRangeScrub(this.value)" />
-          <button class="ghost-btn" id="scSpeedBtn" type="button" style="height:34px;" onclick="toggleShowcaseSpeed()">
-            1.0× 原速
+          <button class="ghost-btn" id="scSpeedBtn" type="button" style="height:34px;" onclick="toggleShowcaseSpeed()" title="切换 1.0× 原速或 0.5× 慢放对比">
+            1.0×
           </button>
-          <button class="ghost-btn" id="scMuteBtn" type="button" style="height:34px;" onclick="toggleShowcaseMute()">
-            🔇 静音（点击开原片声）
+          <button class="ghost-btn" id="scMuteBtn" type="button" style="height:34px;" onclick="toggleShowcaseMute()" title="开启或关闭原片声音">
+            🔇 静音
           </button>
         </div>
 
@@ -3680,7 +3680,7 @@
         orig.muted = true;
         wipeL.muted = showcaseMuted || wipePair === 'remake_swap';
       }
-      document.getElementById('scMuteBtn').textContent = showcaseMuted ? '🔇 静音（点击开原片声）' : '🔊 原片声音已开';
+      document.getElementById('scMuteBtn').textContent = showcaseMuted ? '🔇 静音' : '🔊 原片声';
     }
 
     function toggleShowcasePlay() {
@@ -3727,7 +3727,7 @@
     function toggleShowcaseSpeed() {
       showcaseRate = showcaseRate === 1.0 ? 0.5 : 1.0;
       getAllShowcaseVideos().forEach(v => { if (v) v.playbackRate = showcaseRate; });
-      document.getElementById('scSpeedBtn').textContent = showcaseRate === 0.5 ? '0.5× 慢放对比' : '1.0× 原速';
+      document.getElementById('scSpeedBtn').textContent = showcaseRate === 0.5 ? '0.5× 慢放' : '1.0×';
       showToast(showcaseRate === 0.5 ? '已切换 0.5× 慢动作细节对比' : '已恢复 1.0× 原速');
     }
 
